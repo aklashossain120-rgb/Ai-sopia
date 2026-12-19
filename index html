@@ -1,0 +1,140 @@
+
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sophia AI</title>
+<style>
+*{box-sizing:border-box}
+body{
+     margin:0;background:#101426;color:white;
+      font-family:Arial,sans-serif;
+       min-height:100vh;display:flex;justify-content:center;
+}
+.app{width:100%;max-width:650px;min-height:100vh;
+ display:flex;flex-direction:column;
+  background:linear-gradient(145deg,#171d38,#101426)}
+  header{padding:20px;border-bottom:1px solid #343b59;
+   display:flex;align-items:center;gap:12px}
+   .logo{width:45px;height:45px;border-radius:50%;
+    background:linear-gradient(135deg,#bd79ff,#55d8ff);
+     display:grid;place-items:center;font-size:24px;color:#111}
+     header h2{margin:0;font-size:21px}
+     header small{color:#9ea9c9}
+     .status{margin-left:auto;color:#72e6b0;font-size:12px}
+     main{flex:1;padding:22px;overflow-y:auto}
+     .welcome{text-align:center;margin:45px 0 30px}
+     .avatar{font-size:65px;margin-bottom:12px}
+     .welcome h1{font-size:30px;margin:8px}
+     .welcome p{color:#aab4d1;line-height:1.6}
+     .message{padding:12px 15px;border-radius:15px;
+      margin:12px 0;max-width:85%;line-height:1.5;
+       white-space:pre-wrap;overflow-wrap:anywhere}
+       .user{background:#6754c9;margin-left:auto}
+       .bot{background:#252e4d;color:#e5eaff}
+       .controls{padding:15px;border-top:1px solid #343b59}
+       .inputrow{display:flex;gap:8px}
+       input{min-width:0;flex:1;padding:15px;border-radius:14px;
+        border:1px solid #485273;background:#202943;color:white;
+         font-size:16px;outline:none}
+         button{border:0;border-radius:13px;padding:12px 16px;
+          background:#8065ed;color:white;font-size:16px}
+          button:active{opacity:.7}
+          .tools{display:flex;gap:10px;margin-top:12px}
+          .tools button{background:#293451;font-size:13px}
+          footer{text-align:center;color:#8290b4;font-size:11px;padding:12px}
+          </style>
+          </head>
+          <body>
+          <div class="app">
+          <header>
+           <div class="logo">S</div>
+            <div><h2>Sophia AI</h2><small>Your Personal AI Assistant</small></div>
+             <div class="status">● Ready</div>
+             </header>
+
+             <main id="chat">
+              <div class="welcome" id="welcome">
+                <div class="avatar">👩‍💻</div>
+                  <h1>Hello! আমি Sophia</h1>
+                    <p>তোমার ব্যক্তিগত AI Assistant।<br>
+                      কীভাবে তোমাকে সাহায্য করতে পারি?</p>
+                       </div>
+                       </main>
+
+                       <div class="controls">
+                        <div class="inputrow">
+                          <input id="msg" placeholder="এখানে কিছু লিখো..." />
+                            <button onclick="send()">➤</button>
+                             </div>
+                              <div class="tools">
+                                <button onclick="voice()">🎙️ Voice</button>
+                                  <button onclick="speak()">🔊 Speak</button>
+                                    <button onclick="clearChat()">🗑️ Clear</button>
+                                     </div>
+                                     </div>
+                                     <footer>Sophia AI • Version 1.0 • Free Development</footer>
+                                     </div>
+
+                                     <script>
+                                     const chat=document.getElementById("chat");
+                                     const input=document.getElementById("msg");
+                                     let lastReply="";
+
+                                     function addMessage(text,type){
+                                         const div=document.createElement("div");
+                                          div.className="message "+type;
+                                           div.textContent=text;
+                                            chat.appendChild(div);
+                                             chat.scrollTop=chat.scrollHeight;
+                                     }
+
+                                     function send(){
+                                         const text=input.value.trim();
+                                          if(!text)return;
+                                           document.getElementById("welcome")?.remove();
+                                            addMessage(text,"user");
+                                             input.value="";
+                                              lastReply="আমি Sophia AI। এখনো আমার AI মডেল সংযুক্ত করা হয়নি। আমরা পরবর্তী ধাপে আসল AI যুক্ত করব।";
+                                               addMessage(lastReply,"bot");
+                                                const history=JSON.parse(localStorage.getItem("sophia_chat")||"[]");
+                                                 history.push({user:text,assistant:lastReply});
+                                                  localStorage.setItem("sophia_chat",JSON.stringify(history));
+                                     }
+
+                                     input.addEventListener("keydown",e=>{
+                                         if(e.key==="Enter")send();
+                                         });
+
+                                         function voice(){
+                                             const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+                                              if(!SR){alert("এই ব্রাউজারে Voice Recognition সমর্থিত নয়।");return;}
+                                               const recognition=new SR();
+                                                recognition.lang="bn-BD";
+                                                 recognition.onresult=e=>{
+                                                      input.value=e.results[0][0].transcript;
+                                                        send();
+                                                 };
+                                                  recognition.start();
+                                         }
+
+                                         function speak(){
+                                             if(!lastReply){alert("আগে একটি মেসেজ পাঠাও।");return;}
+                                              const speech=new SpeechSynthesisUtterance(lastReply);
+                                               speech.lang="bn-BD";
+                                                speech.rate=0.9;
+                                                 speechSynthesis.speak(speech);
+                                         }
+
+                                         function clearChat(){
+                                             chat.innerHTML="";
+                                              localStorage.removeItem("sophia_chat");
+                                               lastReply="";
+                                         }
+                                         </script>
+                                         </body>
+                                         </html>
+                                         
+                                                 }
+}
