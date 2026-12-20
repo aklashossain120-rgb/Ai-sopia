@@ -132,6 +132,61 @@ body{
                                               localStorage.removeItem("sophia_chat");
                                                lastReply="";
                                          }
+                                         
+let wakeRecognition;
+let wakeEnabled = false;
+
+function startHeySophia() {
+    const SR = window.SpeechRecognition ||
+               window.webkitSpeechRecognition;
+
+    if (!SR) {
+        alert("এই ব্রাউজারে Voice Recognition সমর্থিত নয়।");
+        return;
+    }
+
+    wakeRecognition = new SR();
+    wakeRecognition.lang = "en-US";
+    wakeRecognition.continuous = true;
+    wakeRecognition.interimResults = true;
+
+    wakeRecognition.onresult = function(event) {
+        let transcript = "";
+
+        for (let i = event.resultIndex;
+             i < event.results.length; i++) {
+            transcript += event.results[i][0].transcript;
+        }
+
+        if (transcript.toLowerCase().includes("hey sophia")) {
+            wakeRecognition.stop();
+
+            addMessage("Hey Sophia", "user");
+            lastReply = "হ্যাঁ, আমি Sophia। বলো, তোমাকে কীভাবে সাহায্য করব?";
+            addMessage(lastReply, "bot");
+
+            const speech = new SpeechSynthesisUtterance(lastReply);
+            speech.lang = "bn-BD";
+            speechSynthesis.speak(speech);
+        }
+    };
+
+    wakeRecognition.onend = function() {
+        if (wakeEnabled) {
+            setTimeout(() => {
+                try {
+                    wakeRecognition.start();
+                } catch(e) {}
+            }, 1000);
+        }
+    };
+
+    wakeEnabled = true;
+    wakeRecognition.start();
+
+    addMessage("Sophia এখন Hey Sophia ডাক শোনার জন্য প্রস্তুত।", "bot");
+}
+
                                          </script>
                                          </body>
                                          </html>
