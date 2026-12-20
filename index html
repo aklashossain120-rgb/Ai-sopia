@@ -69,6 +69,7 @@ body{
                             <button onclick="send()">➤</button>
                              </div>
                               <div class="tools">
+                              <button onclick="startHeySophia()">🎙️ Hey Sophia ON</button>
                                 <button onclick="voice()">🎙️ Voice</button>
                                   <button onclick="speak()">🔊 Speak</button>
                                     <button onclick="clearChat()">🗑️ Clear</button>
